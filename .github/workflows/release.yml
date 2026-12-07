@@ -32,7 +32,7 @@ jobs:
           cd build && zip -rq pv-tax-reports.zip pv-tax-reports
 
       - name: Publish
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: build/pv-tax-reports.zip
           generate_release_notes: true
