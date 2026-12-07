@@ -1,0 +1,38 @@
+# Dependabot (Colin, 2026-12-07). Two kinds of pull request:
+#   - Security updates: opened as soon as an advisory affects a dependency, all of them in one PR per ecosystem.
+#     (Turned on in Settings → Code security → Dependabot security updates; this file only groups them.)
+#   - Version updates: once a month, minor and patch versions together in one PR, each major version in its own PR.
+# Every PR goes through the same required checks as any other, and Colin merges it.
+# A merge changes nothing on the site until a release is tagged.
+#
+# Held back on purpose (see the 2026-12-07 dependency review): TypeScript 7 (typescript-eslint doesn't support it yet),
+# Tailwind 4 (a visual re-test of every page), and @types/node / Node majors (the target is Node 24 LTS).
+# A new release waits 7 days before Dependabot proposes it, so a bad or hijacked release is usually pulled first.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      composer-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      composer-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
